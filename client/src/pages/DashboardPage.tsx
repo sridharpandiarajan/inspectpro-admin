@@ -21,47 +21,49 @@ export default function DashboardPage() {
   return (
     <div>
       {/* ─── Header ─── */}
-      <div className="mb-8 flex items-end justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">Dashboard</h1>
-          <p className="text-sm text-gray-600">
+      <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">
+            Dashboard
+          </h1>
+          <p className="text-xs sm:text-sm text-gray-600 truncate">
             Welcome back, <span className="font-medium">{user?.email}</span>
           </p>
         </div>
+
         <button
-    onClick={() => refetch()}
-    disabled={isFetching}
-    className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
->
-    <RefreshCw className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
-    
-    <motion.span
-        initial={false}
-        animate={{ width: 'auto', opacity: 1 }}
-        className="overflow-hidden whitespace-nowrap"
-    >
-        <AnimatePresence mode="wait">
-            <motion.span
+          onClick={() => refetch()}
+          disabled={isFetching}
+          className="self-start sm:self-auto inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shrink-0"
+        >
+          <RefreshCw className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
+          <motion.span
+            initial={false}
+            animate={{ width: 'auto', opacity: 1 }}
+            className="overflow-hidden whitespace-nowrap"
+          >
+            <AnimatePresence mode="wait">
+              <motion.span
                 key={isFetching ? 'fetching' : 'idle'}
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
                 transition={{ duration: 0.15 }}
-            >
+              >
                 {isFetching ? 'Refreshing' : 'Refresh'}
-            </motion.span>
-        </AnimatePresence>
-    </motion.span>
-</button>
+              </motion.span>
+            </AnimatePresence>
+          </motion.span>
+        </button>
       </div>
 
       {/* ─── Loading ─── */}
       {isLoading && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="bg-white rounded-2xl border border-gray-200 p-5 h-28 animate-pulse"
+              className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 h-24 sm:h-28 animate-pulse"
             >
               <div className="h-3 bg-gray-200 rounded w-20 mb-3"></div>
               <div className="h-7 bg-gray-200 rounded w-16"></div>
@@ -72,22 +74,24 @@ export default function DashboardPage() {
 
       {/* ─── Error ─── */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-2xl p-5 flex items-start gap-3">
+        <div className="bg-red-50 border border-red-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-medium text-red-900">
               Failed to load analytics
             </p>
-            <p className="text-xs text-red-700 mt-1">{(error as Error).message}</p>
+            <p className="text-xs text-red-700 mt-1 break-words">
+              {(error as Error).message}
+            </p>
           </div>
         </div>
       )}
 
       {/* ─── Data ─── */}
       {data && (
-        <div className="space-y-6">
-          {/* Stat cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="space-y-4 sm:space-y-6">
+          {/* Stat cards — 2 cols on phones, 4 on desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <StatCard
               label="Users"
               value={data.users.total}
@@ -118,9 +122,9 @@ export default function DashboardPage() {
             />
           </div>
 
-          {/* Two-column section */}
+          {/* Two-column section — stacks on mobile */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {/* Recent inspections — wider column */}
+            {/* Recent inspections */}
             <div className="lg:col-span-2">
               <SectionCard
                 title="Recent inspections"
@@ -134,16 +138,19 @@ export default function DashboardPage() {
                 ) : (
                   <ul className="divide-y divide-gray-100 -mx-2">
                     {data.recentInspections.map((i) => (
-                      <li key={i.id} className="flex items-start gap-3 px-2 py-3">
+                      <li
+                        key={i.id}
+                        className="flex items-start gap-3 px-2 py-3"
+                      >
                         {/* Thumbnail */}
-                        <div className="w-12 h-12 rounded-lg bg-gray-100 overflow-hidden shrink-0">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gray-100 overflow-hidden shrink-0">
                           {i.imageUrl ? (
                             <img
-                            src={i.imageUrl}
-                            alt=""
-                            className="w-full h-full object-cover"
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
+                              src={i.imageUrl}
+                              alt=""
+                              className="w-full h-full object-cover"
+                              referrerPolicy="no-referrer"
+                              loading="lazy"
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center">
@@ -161,14 +168,14 @@ export default function DashboardPage() {
                             {i.ownerName || 'Unknown'} •{' '}
                             {i.projectName || (
                               <span className="italic text-gray-400">
-                                Orphaned project
+                                Orphaned
                               </span>
                             )}
                           </p>
                         </div>
 
                         {/* Time */}
-                        <div className="text-xs text-gray-400 whitespace-nowrap">
+                        <div className="text-[11px] sm:text-xs text-gray-400 whitespace-nowrap shrink-0 pt-0.5">
                           {formatRelativeTime(i.createdAt)}
                         </div>
                       </li>
@@ -178,12 +185,9 @@ export default function DashboardPage() {
               </SectionCard>
             </div>
 
-            {/* Top users — narrower column */}
+            {/* Top users */}
             <div>
-              <SectionCard
-                title="Top users"
-                description="By inspection count"
-              >
+              <SectionCard title="Top users" description="By inspection count">
                 {data.topUsersByInspections.length === 0 ? (
                   <EmptyState title="No activity yet" />
                 ) : (
@@ -201,7 +205,7 @@ export default function DashboardPage() {
                             {u.email}
                           </p>
                         </div>
-                        <div className="text-sm font-semibold text-gray-700">
+                        <div className="text-sm font-semibold text-gray-700 shrink-0">
                           {u.count}
                         </div>
                       </li>
@@ -212,7 +216,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Breakdowns */}
+          {/* Breakdowns — single col on phones */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <SectionCard title="By level" description="Inspections grouped by level">
               <BarList items={data.byLevel.map((b) => ({ label: b.level, count: b.count }))} />
